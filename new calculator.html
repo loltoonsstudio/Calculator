@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Android Style Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #121212;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .calculator {
+      background-color: #1E1E1E;
+      border-radius: 12px;
+      width: 320px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .display {
+      background-color: #000;
+      color: #0f0;
+      font-size: 32px;
+      text-align: right;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      min-height: 50px;
+      overflow: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #2E2E2E;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #3E3E3E;
+    }
+
+    .btn.operator {
+      background-color: #FF9500;
+      color: white;
+    }
+
+    .btn.equal {
+      background-color: #34C759;
+      color: white;
+    }
+
+    .btn.clear {
+      background-color: #FF3B30;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <div id="display" class="display">0</div>
+  <div class="buttons">
+    <button class="btn clear" onclick="clearDisplay()">AC</button>
+    <button class="btn" onclick="appendValue('%')">%</button>
+    <button class="btn" onclick="backspace()">⌫</button>
+    <button class="btn operator" onclick="appendValue('/')">÷</button>
+
+    <button class="btn" onclick="appendValue('7')">7</button>
+    <button class="btn" onclick="appendValue('8')">8</button>
+    <button class="btn" onclick="appendValue('9')">9</button>
+    <button class="btn operator" onclick="appendValue('*')">×</button>
+
+    <button class="btn" onclick="appendValue('4')">4</button>
+    <button class="btn" onclick="appendValue('5')">5</button>
+    <button class="btn" onclick="appendValue('6')">6</button>
+    <button class="btn operator" onclick="appendValue('-')">−</button>
+
+    <button class="btn" onclick="appendValue('1')">1</button>
+    <button class="btn" onclick="appendValue('2')">2</button>
+    <button class="btn" onclick="appendValue('3')">3</button>
+    <button class="btn operator" onclick="appendValue('+')">+</button>
+
+    <button class="btn" onclick="appendValue('0')">0</button>
+    <button class="btn" onclick="appendValue('.')">.</button>
+    <button class="btn equal" style="grid-column: span 2;" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  let display = document.getElementById('display');
+
+  function appendValue(val) {
+    if (display.innerText === "0" || display.innerText === "Error") {
+      display.innerText = val;
+    } else {
+      display.innerText += val;
+    }
+  }
+
+  function clearDisplay() {
+    display.innerText = "0";
+  }
+
+  function backspace() {
+    let current = display.innerText;
+    if (current.length > 1) {
+      display.innerText = current.slice(0, -1);
+    } else {
+      display.innerText = "0";
+    }
+  }
+
+  function calculate() {
+    try {
+      display.innerText = eval(display.innerText.replace(/÷/g, '/').replace(/×/g, '*'));
+    } catch {
+      display.innerText = "Error";
+    }
+  }
+</script>
+
+</body>
+</html>
